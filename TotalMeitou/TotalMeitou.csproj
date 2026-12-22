@@ -6,8 +6,8 @@
   -->
 
   <PropertyGroup>
-    <AssemblyName>ExampleMod</AssemblyName>
-    <RootNamespace>ExampleMod</RootNamespace>
+    <AssemblyName>TotalMeitou</AssemblyName>
+    <RootNamespace>TotalMeitou</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
