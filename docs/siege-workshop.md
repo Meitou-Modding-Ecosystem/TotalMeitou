@@ -11,11 +11,11 @@ from its parts is not in the mod yet.
   the model; the engine's `FurnitureUse` gives each worker the nearest free one). One works as fast as at an ordinary bench, three work three
   times as fast.
 - The work uses and trains Engineering. It has a crafting queue like the game's Engineering Bench.
-- Build cost (draft): 10 Building Material, 10 Iron Plates.
+- Build cost: 10 Building Material, 10 Iron Plates.
 
 ## Parts
 
-Each is drafted in one row of `TotalMeitou/Records/SiegeParts.cs`. **The amounts, hours and sizes are drafts.**
+Each is one row of `TotalMeitou/Records/SiegeParts.cs`.
 
 | Part | Made of | Hours | Squares | For |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Each is drafted in one row of `TotalMeitou/Records/SiegeParts.cs`. **The amounts
 - A part has at most two kinds of ingredient: the game's crafting benches never charge for a third.
 - A part fits the smallest backpack (8 x 8 squares), weighs what went into it, and is worth its ingredients plus 2% per hour of work.
 - The workshop holds up to five finished parts of a kind.
-- Each part borrows the model and icon of a game item until it has its own (`Look`).
+- On the ground every part looks like Building Material. Each borrows the inventory icon of a game item (`Icon`) until it has its own.
 
 ## Records
 
