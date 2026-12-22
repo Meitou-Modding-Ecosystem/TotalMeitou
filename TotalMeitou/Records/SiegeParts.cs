@@ -13,13 +13,13 @@ public sealed record Ingredient(string Item, int Count);
 /// </summary>
 /// <param name="Id">Its ITEM's string id.</param>
 /// <param name="Name">Its name.</param>
-/// <param name="Look">The game item whose model and icon it borrows.</param>
+/// <param name="Icon">The game item whose inventory icon it borrows until it has its own.</param>
 /// <param name="Hours">Game hours an unskilled worker of an ordinary bench takes over one.</param>
 /// <param name="Width">Inventory squares across.</param>
 /// <param name="Height">Inventory squares down.</param>
 /// <param name="Ingredients">What it is made of: at most <see cref="SiegeParts.MostIngredients"/> kinds.</param>
 /// <param name="Text">Its description.</param>
-public sealed record SiegePart(string Id, string Name, string Look, int Hours, int Width, int Height, IReadOnlyList<Ingredient> Ingredients, string Text);
+public sealed record SiegePart(string Id, string Name, string Icon, int Hours, int Width, int Height, IReadOnlyList<Ingredient> Ingredients, string Text);
 
 /// <summary>
 /// The parts of siege engines (docs/siege-workshop.md "Parts"): made at the Siege Workshop and carried in a backpack to where the engine is built.
@@ -44,7 +44,7 @@ public static class SiegeParts
         Hinge = "43396-changes_otto.mod", Motor = "43397-changes_otto.mod", GeneratorCore = "42189-rebirth.mod", GrindMachine = "43863-changes_otto.mod";
 
     /// <summary>
-    /// Every part, in id order. The amounts, hours and sizes are drafts for the mod's owner to set (docs/siege-workshop.md "Parts").
+    /// Every part, in id order. The amounts, hours and sizes are the owner's (docs/siege-workshop.md "Parts").
     /// </summary>
     public static readonly IReadOnlyList<SiegePart> All =
     [
@@ -83,11 +83,11 @@ public static class SiegeParts
     public static IEnumerable<FcsRecord> Build(GameDatabase game) => All.Select(part => Item(game, part));
 
     /// <summary>
-    /// One part: a trade good with its look's model and icon, as heavy as what went into it.
+    /// One part: a trade good as heavy as what went into it. On the ground it is a stack of Building Material, whose model every part shares for now.
     /// </summary>
     static FcsRecord Item(GameDatabase game, SiegePart part)
     {
-        var record = RecordKit.Copy(RecordKit.Model(game, FcsRecordType.Item, part.Look), part.Id, part.Name, "ingredients");
+        var record = RecordKit.Copy(RecordKit.Model(game, FcsRecordType.Item, BuildingMaterial), part.Id, part.Name, "ingredients");
 
         record.Ints["item function"] = 0;
         record.Ints["inventory footprint width"] = part.Width;
@@ -98,6 +98,7 @@ public static class SiegeParts
         record.Floats["profitability"] = WorkMarkup * part.Hours;
         record.Bools["trade item"] = true;
         record.Strings["description"] = part.Text;
+        record.Filenames["icon"] = RecordKit.Model(game, FcsRecordType.Item, part.Icon).Filenames["icon"];
 
         RecordKit.Links(record, "ingredients", part.Ingredients.Select(i => (i.Item, i.Count * WholeItem)));
         return record;

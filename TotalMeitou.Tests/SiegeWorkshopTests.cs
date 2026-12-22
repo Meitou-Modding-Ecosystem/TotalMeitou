@@ -166,6 +166,22 @@ public sealed class SiegeWorkshopTests
     }
 
     [Fact]
+    public void Every_part_lies_on_the_ground_as_building_material_with_an_icon_of_its_own()
+    {
+        var game = Game();
+        var material = game.Find("580-gamedata.base")!;
+        var parts = SiegeParts.All.Select(p => game.Find(p.Id)!).ToList();
+
+        Assert.All(parts, part =>
+        {
+            Assert.Equal(material.Filenames["mesh"], part.Filenames["mesh"]);
+            Assert.Equal(material.Filenames["physics file"], part.Filenames["physics file"]);
+            Assert.Equal(material.GetReferences("material").Select(r => r.TargetStringId), part.GetReferences("material").Select(r => r.TargetStringId));
+        });
+        Assert.Equal(parts.Count, parts.Select(p => p.Filenames["icon"]).Distinct().Count());
+    }
+
+    [Fact]
     public void Without_its_model_there_is_no_workshop()
     {
         Assert.Empty(SiegeWorkshop.Build(new GameDatabase()));

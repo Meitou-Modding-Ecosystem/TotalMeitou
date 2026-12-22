@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.1.1",
+    "lines": [
+      "Siege parts dropped on the ground now look like stacks of building material."
+    ]
+  },
+  {
     "version": "0.1.0",
     "lines": [
       "New building: the Siege Workshop, an open shed where up to three engineers work at once.",

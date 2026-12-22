@@ -76,7 +76,7 @@ public static class SiegeWorkshop
     const int Holds = 5;
 
     /// <summary>
-    /// The build cost, a draft for the mod's owner to set (docs/siege-workshop.md "Building").
+    /// The build cost, the owner's number (docs/siege-workshop.md "Building").
     /// </summary>
     static readonly (string Item, int Count)[] Cost = [("580-gamedata.base", 10), ("42159-gamedata.base", 10)];
 
