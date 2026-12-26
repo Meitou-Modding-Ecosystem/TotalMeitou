@@ -72,6 +72,9 @@ A `needs-release` label means the merged change only reaches players after promo
 
 ## This repo
 
-- Total Meitou (`TotalMeitou/`, mod id `total.meitou`, slug `total-meitou`; docs `docs/siege-workshop.md`): sieges. Records are added in the data
+- Total Meitou (`TotalMeitou/`, mod id `total.meitou`, slug `total-meitou`; docs `docs/siege-workshop.md`, `docs/defence-posts.md`):
+  sieges. Records are added in the data
   phase (`TotalMeitou/Records/`). No frameworks yet: `engine` follows the newest upstream tag (`engine-update.yml`).
+- Vehicle Framework (siege engines) is to be an optional dependency only (`"optional": true`): the workshop, the parts and the defence posts
+  work without it, and code naming its types runs only after `HasDependency`.
 - Recipes, costs, hours and sizes are the owner's numbers: rows marked draft in the docs are for them to set; never invent a final one.

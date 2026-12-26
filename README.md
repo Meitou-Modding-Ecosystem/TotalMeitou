@@ -1,7 +1,8 @@
 # Total Meitou
 
 A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code mod: sieges, with engines built in parts at a workshop and
-carried to the wall. GPL-3.0-or-later. What it does: [docs/siege-workshop.md](docs/siege-workshop.md).
+carried to the wall, and defence posts to man the walls when trouble comes. GPL-3.0-or-later. What it does:
+[docs/siege-workshop.md](docs/siege-workshop.md), [docs/defence-posts.md](docs/defence-posts.md).
 
 - Build and run locally with Visual Studio, VS Code or the terminal (this repo's engine or the installed launcher, deployed to the game): [docs/play.md](docs/play.md).
 - Setting up the repos on your machine: [docs/local-development.md](docs/local-development.md).
