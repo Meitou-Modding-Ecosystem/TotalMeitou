@@ -9,6 +9,12 @@ namespace TotalMeitou;
 public sealed class TotalMeitouSettings
 {
     /// <summary>
+    /// Whether the defence posts buttons show above the Meitou HUD's Command Dock (docs/defence-posts.md); the key actions work either way.
+    /// </summary>
+    [Setting("Defence posts buttons", Hint = "Show the To posts, Save posts and Forget posts buttons above the command bar.")]
+    public bool PostButtons { get; set; } = true;
+
+    /// <summary>
     /// The mod version whose What's new window the player closed ("" for none). Never shown in the menu.
     /// </summary>
     [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]

@@ -34,12 +34,13 @@ public sealed class TotalMeitouMod : IMod, IModDataPhase
     /// </summary>
     public void Initialize(ModContext context)
     {
-        WhatsNewWindow.Add(context, context.AddSettings(new TotalMeitouSettings()));
+        var settings = new TotalMeitouSettings();
+        WhatsNewWindow.Add(context, context.AddSettings(settings));
         if (context.Data.Find(Ids.Workshop) is not null) context.SetFurnitureUse(SiegeWorkshop.Use);
         else context.Log("siege: no Siege Workshop, its model was not imported");
 
         context.AddSystem("defence-posts", _ => new DefencePosts(), SystemAnchor.End);
         PostsCodec.Register(context);
-        PostControls.Register(context);
+        PostControls.Register(context, settings);
     }
 }

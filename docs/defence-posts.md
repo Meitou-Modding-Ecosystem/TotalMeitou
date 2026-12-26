@@ -11,8 +11,8 @@ text or name is used.
   mid fight) and mans its turret again. If the turret can't be manned (gone, unbuilt or someone else at it) it walks to where it stood
   instead. Characters without a post are left alone.
 - **Forget**: the selected characters' posts are dropped.
-- The Meitou HUD has a Defence posts card with the three buttons; move, scale or hide it in HUD Edit Mode. The same three orders are key
-  actions on the settings' Controls page (Save defence posts, Man defence posts, Forget defence posts), unbound until the player binds them,
+- The Meitou HUD has the three as buttons above the Command Dock (utility pills), hidden by the setting Defence posts buttons. The same
+  three orders are key actions on the settings' Controls page (Save defence posts, Man defence posts, Forget defence posts), unbound until the player binds them,
   and they work with the Faithful interface too.
 - All three work while the game is paused.
 
@@ -26,4 +26,4 @@ text or name is used.
 ## Code
 
 `TotalMeitou/Posts/`: `DefencePosts` (the system), `PostsCommand` (the order, for the seat's selection when it names nobody), `PostsCodec`
-(the command across machines), `PostControls` (key actions and the HUD card). Tests: `TotalMeitou.Tests/DefencePostsTests.cs`.
+(the command across machines), `PostControls` (key actions and the HUD buttons). Tests: `TotalMeitou.Tests/DefencePostsTests.cs`.
